@@ -1,52 +1,62 @@
 # Codex Solver
 
-Transparent, rigorous framework for attacking unsolved historical ciphers, codexes, and undeciphered scripts (Beale Ciphers 1 & 3, Voynich Manuscript, Linear A, Rongorongo, etc.) using classical cryptanalysis + modern computational/statistical/AI techniques.
+An auditable cryptanalysis toolkit. The current target is **Kryptos K4**: verify the solved sections, score them as English, and eliminate cipher families that cannot carry the 24 public crib letters. The encryption method of K4 is still unpublished. This repository does not contain a K4 plaintext.
 
-## Core Principles
+K1–K3 are the positive controls.
 
-- **Full transparency and audit trail**: Every hypothesis, test, key candidate, scoring method, and result is logged with timestamps, parameters, and evidence. No black-box "AI solved it" claims. Human interaction and judgment remain central for interpretation.
-- **Reproducibility**: Open code, data sources cited, methods documented so others can verify or extend.
-- **Honest priors**: We start from established facts and published rigorous analyses (e.g., Cipher 2 is a real Declaration of Independence book cipher; Ciphers 1 and 3 show strong statistical evidence of being constructed without underlying plaintext — see Hsieh 2026, Gillogly 1980, Wase 2020, Fitzgerald 2024).
-- **Hybrid methods**: Classical (frequency analysis, Index of Coincidence, chi-squared, Benford's law, book-cipher key search) + modern (language model scoring of candidate plaintexts, genetic algorithms, statistical anomaly detection).
-- **Human-in-the-loop**: System proposes ranked candidates and explains *why* and *how*; humans decide next steps, interpret ambiguous results, and provide domain knowledge.
+- **K1.** Vigenère in the KRYPTOS alphabet `KRYPTOSABCDEFGHIJLMNQUVWXZ`, key `PALIMPSEST`. Plaintext begins `BETWEEN SUBTLE SHADING` and ends `IQLUSION`.
+- **K2.** Same alphabet, key `ABSCISSA`. Question marks are literal and do not step the key. The copper omits an `S` at 0-based index 364; the carved ending is `WESTIDBYROWS`, and Sanborn's 2006 correction is `WESTXLAYERTWO`.
+- **K3.** Two clockwise route transpositions (widths 24 then 8). Plaintext begins `SLOWLY DESPARATLY SLOWLY`.
+- **K4.** 97 letters. Public cribs, in the 1-based positions Sanborn published: `EASTNORTHEAST` at 22–34 and `BERLINCLOCK` at 64–74. Those are 0-based slices `[21:34]` and `[63:74]`.
 
-## Current Status of Key Targets
+On 3 September 2025 the K4 plaintext was found in Sanborn's Smithsonian papers. It was not published, the files were sealed until 2075, and the method was not recovered. Background and the elimination proofs are in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md). Later corpora (Voynich, Rohonc, DECODE diplomatic ciphers) are sketched in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-### Beale Ciphers (1885 pamphlet)
-- **Cipher 2**: Solved. First-letter book cipher using (a slightly imperfect numbering of) the Declaration of Independence. Produces coherent English describing the alleged treasure contents.
-- **Ciphers 1 & 3**: Unsolved after 140+ years. Modern reproducible analyses (Hsieh, Cryptologia 2026) assign ~99% and ~88-92% posterior probability of being hoaxes (numbers deliberately constructed from the Declaration or similar to look like ciphers, producing Gillogly alphabetic runs, etc.). Exhaustive searches of thousands of period texts as keys have failed. Residual uncertainty exists for highly exotic methods or undiscovered local key texts, but the evidence strongly favors no recoverable plaintext.
+`src/beale_decoder.py` is the original stub. It is not imported by this toolkit.
 
-Other targets (Voynich, Linear A, etc.) remain open; this framework is designed to be extensible to them.
+## Layout
 
-## Architecture
+| Path | Role |
+|---|---|
+| `data/kryptos.json` | Ciphertexts, K1–K3 plaintexts, K4 cribs, provenance |
+| `data/english_model.json` | Offline trigram and word model (Austen, Project Gutenberg 1342) |
+| `data/manifest.json` | SHA-256 of those two files |
+| `src/kryptos.py` | Decoders and the CLI |
+| `src/k4_eliminate.py` | Crib tests: periodic, autokey, transposition, composites |
+| `src/stats.py` | IoC, entropy, English chi-squared, Benford |
+| `src/scoring.py` | Trigram log probability and word segmentation |
+| `src/audit_logger.py` | JSON log, Markdown twin, `logs/INDEX.md` |
+| `src/run_experiments.py` | Writes the logs for the controls and the K4 sweeps |
+| `tests/` | Positive controls, crib indexes, elimination logic, scores, logs |
+| `logs/` | The runs those commands produced |
 
-- `src/`: Core Python modules for decoding, scoring, statistical tests, and logging.
-- `data/`: Ciphertexts, candidate keys, reference texts (sourced and versioned).
-- `logs/`: Timestamped experiment records (JSON + human-readable summaries) forming the paper trail.
-- `docs/`: Detailed methodology, citations, and findings.
-
-## Getting Started
+## Run
 
 ```bash
 pip install -r requirements.txt
-python -m src.beale_decoder --cipher 2 --key doi
+python -m src.kryptos decode K1
+python -m src.kryptos decode K2
+python -m src.kryptos decode K2 --corrected
+python -m src.kryptos decode K3
+python -m src.kryptos cribs
+python -m src.kryptos profile K4
+python -m src.run_experiments
+python -m pytest
 ```
 
-## Evidence Trail Example
+`python -m src.run_experiments` checks K1–K3 before it writes any K4 log. Each experiment is a pair of files, `logs/<UTC timestamp>_<experiment_id>.json` and `.md`, plus a row in `logs/INDEX.md`. The review status is `pending_human_review`.
 
-Every run produces a log entry with:
-- Timestamp and experiment ID
-- Hypothesis tested
-- Methods and parameters used
-- Input data hashes/versions
-- Quantitative scores (IoC, chi-squared, n-gram log-prob, English word match %)
-- Qualitative notes and human review status
-- Links to raw output
+## K4 results the sweeps actually produce
 
-This creates a hardcore, auditable memory of the research process.
+These are necessary conditions. A family that fails them cannot be the cipher. A family that survives them is not a solution.
 
-## Connectors & Tools
+- **Pure transposition is impossible.** The cribs contain three `E`s and K4 contains two. That rules out single and double columnar transposition, rail-fence, route ciphers, and the K3 rotation, at every width.
+- **Periodic Vigenère, Beaufort, and variant Beaufort**, in both the standard alphabet and the KRYPTOS alphabet, are eliminated for periods 1–26 and 30–52. Periods 27, 28, and 29 are the only periods where a repeated key letter is forced and does not clash. Periods 53–96 do not put two cribs on the same key letter, so they are untested rather than supported.
+- **Ciphertext autokey** is eliminated for every primer length 1–73. Longer primers never reach the recurrence.
+- **Monoalphabetic substitution** is eliminated. Positions 33 and 74 (1-based) encrypt a letter to itself, which also eliminates fixed-point-free ciphers such as classical Enigma.
+- **Composites** of one columnar transposition and one periodic cipher were searched in a stated box: widths 2–10, periods 1–30, both orders, both alphabets, three families, 3,240 cells, node budget 40,000. The run recorded **2,907 eliminated**, **294 consistent**, and **39 inconclusive**. Consistent means the 24 cribs fit, not that the other 73 letters are English. Inconclusive is not a negative result.
 
-Designed to integrate with available services (GitHub for versioning this repo, Notion/Drive for collaborative notes, etc.) and classical libraries. All methods are open and inspectable.
+Exact keys and previews are in `logs/`. Under the Austen trigram model, K1 scores **−11.070**, corrected K2 **−11.588**, K3 **−10.901**, and the K4 ciphertext **−17.598**. The best exhaustive period-27 completion scores **−14.918**, which does not clear the best crib-preserved random string (**−14.944**) and sits well below the solved sections. K4's letter IoC is **0.036082** (random baseline 0.03846). Chi-squared against English is **571.02** (SciPy p ≈ 1.33×10⁻¹⁰⁴; Monte Carlo p = 0.00025 on 4,000 draws).
 
-Contributions and independent verification welcome. Goal is the absolute best transparent system that can systematically knock down or confirm hypotheses.
+## Hashes
+
+`python -c "from src.data_loader import verify_manifest; verify_manifest()"` checks `data/manifest.json`. Details and source URLs are in [`data/README.md`](data/README.md).

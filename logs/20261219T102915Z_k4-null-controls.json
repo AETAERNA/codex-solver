@@ -1,0 +1,231 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "standard:vigenere:p27: score=-15.133 cribs=24/24 key=YYGCKAZABMUYKLGKORNALBLZCDC\nQDEPKOYOFVANRHIBUOOBLEASTNORTHEASTOSKZSIYKIENXZOVPUHHJWFCYMIOFABERLINCLOCKLFSLXURLEXGWKVHTOAGARUH\nstandard:vigenere:p28: underdetermined free=4\nstandard:vigenere:p29: underdetermined free=5\nstandard:beaufort:p27: score=-15.175 cribs=24/24 key=GKUKKKLFNOCGGBGOKTRUDJLJODE\nSJKTQWORHHIVFJSDCOQTHEASTNORTHEASTRUSJQOSQWSPHVENLQFTTMHMKOCYAMBERLINCLOCKHDIZPGLXIRCEARYTOICWZGX\nstandard:beaufort:p28: underdetermined free=4\nstandard:beaufort:p29: underdetermined free=5\nstandard:varbeaufort:p27: score=-15.133 cribs=24/24 key=CCUYQABAZOGCQPUQMJNAPZPBYXY\nQDEPKOYOFVANRHIBUOOBLEASTNORTHEASTOSKZSIYKIENXZOVPUHHJWFCYMIOFABERLINCLOCKLFSLXURLEXGWKVHTOAGARUH\nstandard:varbeaufort:p28: underdetermined free=4\nstandard:varbeaufort:p29: underdetermined free=5\nkryptos:vigenere:p27: score=-15.510 cribs=24/24 key=YWOYNKYQPELYOIECBAQKFRDUMRI\nPEUZYOVEDPTIPLQBAOHBEEASTNORTHEASTERFGMRRCWXTSZGVWCXZYNGDOTILMOBERLINCLOCKEFKOAWIHFOGQKNQMVTCUQVM\nkryptos:vigenere:p28: underdetermined free=4\nkryptos:vigenere:p29: underdetermined free=5\nkryptos:beaufort:p27: score=-14.918 cribs=24/24 key=TOAXAFDWIRGTGNWRJLFKBWXAKGZ\nZWAWFAFMYGMGOGMDROTMEEASTNORTHEASTMETCDAPPUDSFRCKLPDGBCUMLDWLEABERLINCLOCKEDHARIUHVWCQFICQQMNGDJK\nkryptos:beaufort:p28: underdetermined free=4\nkryptos:beaufort:p29: underdetermined free=5\nkryptos:varbeaufort:p27: score=-15.510 cribs=24/24 key=XPUXAKXSWICXUEILMNSKHZJOBZE\nPEUZYOVEDPTIPLQBAOHBEEASTNORTHEASTERFGMRRCWXTSZGVWCXZYNGDOTILMOBERLINCLOCKEFKOAWIHFOGQKNQMVTCUQVM\nkryptos:varbeaufort:p28: underdetermined free=4\nkryptos:varbeaufort:p29: underdetermined free=5",
+  "experiment_id": "k4-null-controls",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "The best crib-consistent short periodic keys do not reach the English trigram level of K1\u2013K3, once the cribs' own English is included in the null.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "e8d1183703ca099e10c780ec8a1454c388427b60803db58f3a7843c0369bd673"
+  },
+  "interpretation": "K1/K2/K3 trigram means are -11.070 / -11.588 / -10.901. K4's ciphertext scores -17.598. Uniform-random 95th percentile is -17.003; crib-preserved maximum is -14.944. The best exhaustive short-period completion scores -14.918315863157906. If that best value sits with the crib-preserved null and far below K1\u2013K3, the cribs are doing the English work and the periodic family is not producing a message. Previews below are maxima inside a crib-constrained key set. They are not proposed plaintext.",
+  "key_source": "exhaustive completion of periods 27\u201329, the only non-vacuous periodic survivors, when at most three key letters are free",
+  "methods": [
+    "exhaustive 26^k scoring of free key letters",
+    "uniform random 97-letter null",
+    "crib-preserved random null",
+    "K1\u2013K3 plaintext scores as the English reference"
+  ],
+  "parameters": {
+    "free_limit": 3,
+    "periods": [
+      27,
+      28,
+      29
+    ],
+    "random_samples": 300,
+    "seed": 11
+  },
+  "quantitative_scores": {
+    "best_periodic_completion_trigram": -14.918315863157906,
+    "completions": {
+      "kryptos:beaufort:p27": {
+        "best_key": "TOAXAFDWIRGTGNWRJLFKBWXAKGZ",
+        "best_trigram_mean_log2": -14.918315863157906,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.28865979381443296
+      },
+      "kryptos:beaufort:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "kryptos:beaufort:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      },
+      "kryptos:varbeaufort:p27": {
+        "best_key": "XPUXAKXSWICXUEILMNSKHZJOBZE",
+        "best_trigram_mean_log2": -15.510071263157911,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.29896907216494845
+      },
+      "kryptos:varbeaufort:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "kryptos:varbeaufort:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      },
+      "kryptos:vigenere:p27": {
+        "best_key": "YWOYNKYQPELYOIECBAQKFRDUMRI",
+        "best_trigram_mean_log2": -15.510071263157911,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.29896907216494845
+      },
+      "kryptos:vigenere:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "kryptos:vigenere:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      },
+      "standard:beaufort:p27": {
+        "best_key": "GKUKKKLFNOCGGBGOKTRUDJLJODE",
+        "best_trigram_mean_log2": -15.174924389473688,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.30927835051546393
+      },
+      "standard:beaufort:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "standard:beaufort:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      },
+      "standard:varbeaufort:p27": {
+        "best_key": "CCUYQABAZOGCQPUQMJNAPZPBYXY",
+        "best_trigram_mean_log2": -15.132725821052638,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.35051546391752575
+      },
+      "standard:varbeaufort:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "standard:varbeaufort:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      },
+      "standard:vigenere:p27": {
+        "best_key": "YYGCKAZABMUYKLGKORNALBLZCDC",
+        "best_trigram_mean_log2": -15.132725821052638,
+        "crib_matches": 24,
+        "keys_scored": 17576,
+        "n_forced": 24,
+        "n_free": 3,
+        "status": "exhaustive",
+        "word_coverage": 0.35051546391752575
+      },
+      "standard:vigenere:p28": {
+        "n_forced": 24,
+        "n_free": 4,
+        "status": "underdetermined"
+      },
+      "standard:vigenere:p29": {
+        "n_forced": 24,
+        "n_free": 5,
+        "status": "underdetermined"
+      }
+    },
+    "crib_preserved_null": {
+      "maximum": -14.94404844210527,
+      "mean": -16.06096227701756,
+      "percentile_95": -15.472721108947379,
+      "percentile_99": -15.304943868000008,
+      "samples": 300,
+      "seed": 11,
+      "stdev": 0.34545678568560895
+    },
+    "k1_trigram_mean_log2": -11.069894967213111,
+    "k2_corrected_trigram_mean_log2": -11.588049877717392,
+    "k3_trigram_mean_log2": -10.901056685628737,
+    "k4_ciphertext_trigram_mean_log2": -17.597891400000023,
+    "uniform_random_null": {
+      "length": 97,
+      "maximum": -16.352324589473692,
+      "mean": -17.6191974883509,
+      "minimum": -18.600759168421074,
+      "percentile_95": -17.002666045263165,
+      "percentile_99": -16.73822024926317,
+      "samples": 300,
+      "seed": 11,
+      "stdev": 0.38695716104766004
+    }
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T102915Z",
+  "why_and_how": "Periods 27, 28, and 29 are the only periods at which two cribs can land on the same key letter and the implied letters still agree. Each free residue is filled exhaustively (26 choices) rather than by hill-climbing, so the reported score is the maximum inside that finite set, not a search artifact. The uniform null is the trigram distribution of random 97-letter strings. The crib-preserved null fixes the 24 known letters in place and randomizes every other position, which is the right baseline: EASTNORTHEAST and BERLINCLOCK are English, and a score must beat strings that already contain them. K1, corrected K2, and K3 are the positive English references from the same scorer."
+}

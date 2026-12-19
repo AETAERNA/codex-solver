@@ -1,0 +1,18 @@
+# Experiment index
+
+Each row is one frozen run. `human_review_status` stays
+`pending_human_review` until a person reads the paired Markdown file
+and accepts or rejects the interpretation. These logs do not assert
+that K4 has been solved.
+
+| timestamp_utc | experiment_id | target | review | json | markdown |
+|---|---|---|---|---|---|
+| `20261219T102855Z` | `k1-positive-control` | `K1` | `pending_human_review` | `20261219T102855Z_k1-positive-control.json` | `20261219T102855Z_k1-positive-control.md` |
+| `20261219T102855Z` | `k2-carved-positive-control` | `K2` | `pending_human_review` | `20261219T102855Z_k2-carved-positive-control.json` | `20261219T102855Z_k2-carved-positive-control.md` |
+| `20261219T102855Z` | `k2-corrected-positive-control` | `K2` | `pending_human_review` | `20261219T102855Z_k2-corrected-positive-control.json` | `20261219T102855Z_k2-corrected-positive-control.md` |
+| `20261219T102855Z` | `k3-positive-control` | `K3` | `pending_human_review` | `20261219T102855Z_k3-positive-control.json` | `20261219T102855Z_k3-positive-control.md` |
+| `20261219T102855Z` | `k4-autokey-elimination` | `K4` | `pending_human_review` | `20261219T102855Z_k4-autokey-elimination.json` | `20261219T102855Z_k4-autokey-elimination.md` |
+| `20261219T102855Z` | `k4-periodic-elimination` | `K4` | `pending_human_review` | `20261219T102855Z_k4-periodic-elimination.json` | `20261219T102855Z_k4-periodic-elimination.md` |
+| `20261219T102855Z` | `k4-statistical-profile` | `K4` | `pending_human_review` | `20261219T102855Z_k4-statistical-profile.json` | `20261219T102855Z_k4-statistical-profile.md` |
+| `20261219T102911Z` | `k4-transposition-and-composite` | `K4` | `pending_human_review` | `20261219T102911Z_k4-transposition-and-composite.json` | `20261219T102911Z_k4-transposition-and-composite.md` |
+| `20261219T102915Z` | `k4-null-controls` | `K4` | `pending_human_review` | `20261219T102915Z_k4-null-controls.json` | `20261219T102915Z_k4-null-controls.md` |
