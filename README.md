@@ -41,6 +41,7 @@ python -m src.kryptos cribs
 python -m src.kryptos profile K4
 python -m src.run_experiments
 python -m src.run_wave2
+python -m src.run_wave3
 python -m pytest
 ```
 
@@ -67,6 +68,17 @@ Exact keys and previews are in `logs/`. Under the Austen trigram model, K1 score
 - Gromark: all 6 tableau models are eliminated for every primer `00000`–`99999`, every phase 0–9, and every alphabet offset 0–25, because the 24 required shifts never fit in a 10-wide arc.
 - Progressive key, per letter: **0 of 25** deltas survive in any model. Per period: **674 of 750** cells eliminated in each model; the other 76 are underdetermined, not plaintexts.
 - Running-key fragments and mask / Quagmire / trifid counts are in the Wave 2 logs. The best alignment of K1–K3 onto the required keystream matches at most **6 of 24** crib key-letters. Bifid is impossible (26 ciphertext letters, both I and J). Both tested trifid squares clash at all 96 periods from 2 to 97.
+
+## Wave 3X
+
+`python -m src.run_wave3` is the literature-audited pass. It does not delete letters, and it does not call a string a solution unless all 97 letters are English and the score beats a matched null. Nothing in the run clears that gate. The write-up of what was not re-searched, and what is still open, is [`docs/K4_LITERATURE_AUDIT.md`](docs/K4_LITERATURE_AUDIT.md).
+
+- Fault tolerance, periods 1–30, both alphabets, three families: **30** settings reach at least 22 of 24 cribs. **18** of them are exact, and they are the six models at periods 27–29, which were already open with no errors allowed. **12** reach 23/24. **None** reach only 22/24. The best non-crib quadgram is **−19.611** (coverage 0.299, trigram −16.010). A 24-draw null's 99th percentile is **−19.774**. The candidate is 0.16 bits higher and is not English.
+- One key-step slip, periods 2–26, exact 24/24 and at most 4 free residues: **185** settings. Best non-crib quadgram **−19.961**, which does not beat that null. The K2 control is separate: the unique skip that turns the carved tail into `WESTLAYERTWO` is index **364**.
+- Gromark, all 100,000 primers, is not reached. Every 10-wide shift window misses at least 8 cribs, so at most **13–16 of 24** can match. No primer is scanned.
+- Width 21: **11** repeated vertical-bigram types out of **76**. In 8,000 shuffles, 1 was at least that large (p = **0.00025**). W-reset and copper-row reset: **0** settings at 22/24. Skip-advance-on-W: **12** exact settings, best non-crib quadgram **−19.790**, coverage 0.237.
+- Keyed routes, AMSCO, Myszkowski widths 5–7, and both triangles, composed with Vigenère and Beaufort: **15,457,196** eliminated, **12,547** consistent, **0** vacuous, **257** inconclusive. **0** plaintexts are fully determined. The closest real hit still has one free key letter.
+- One shared mixed alphabet: periods **1–7, 9, 10, 14, 15, 17, 21, 25, and 8** are unsatisfiable. Period 8 is the new exact negative (1,130 nodes). Periods 27–30 are satisfiable and underdetermined. Periods 11, 12, 13, 16, 18–20, 22–24, and 26 stayed inside the node budget. An arbitrary per-letter tableau at periods 8 and 13 locks all 24 cribs and still scores like the null (non-crib quadgrams **−19.610** and **−19.961**, coverage about 0.30).
 
 ## Hashes
 

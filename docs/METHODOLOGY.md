@@ -184,6 +184,18 @@ A 5×5 bifid with I and J merged writes one of 25 letters. K4 uses 26 distinct l
 
 The masks are one permutation each: rail fence with 2–15 rails, boustrophedon and clockwise spiral reads at widths 2–20, and every decimation step coprime to 97 (all of them, since 97 is prime). After the permutation, the Wave 1 periodic test is applied for periods 1–30, both orders, both alphabets, and all three families. Only cells whose key is fully fixed by the cribs are decrypted and scored. Underdetermined consistent cells are counted. They are not hill-climbed.
 
+## Wave 3X
+
+Wave 3X does not search null deletion. The archived K4 plaintext is 97 characters, the same length as the ciphertext, so a model whose plaintext is `97 − k` letters is the wrong length. Hill ciphers of size 2×2 through 4×4 are not re-run; that negative is nitsuah/kryptos (September 2026) and is cited, not reproduced, in `docs/K4_LITERATURE_AUDIT.md`.
+
+The new tests allow the two faults Sanborn actually made on the earlier sections: one or two crib letters wrong, and one key step skipped or doubled. A hit is then scored on the letters that are not cribs. The null is the same search on random 97-letter strings. Beating that null by a fraction of a bit, with word coverage near 0.3, is not a solve. The solve gate is unchanged: 97 letters, word coverage at least 0.60, trigram within 0.75 of K1, and a non-crib quadgram above the matched null.
+
+Gromark's digit key covers only ten shifts. If every alphabet offset leaves three or more cribs outside that arc, every primer fails and the 100,000 primers are not enumerated. The log records the resulting upper bound.
+
+Width 21 is Bean's grid (HistoCrypt 2021): 76 vertical bigrams, counted on 8,000 uniform shuffles of these 97 letters. Routes, AMSCO, Myszkowski, and triangular fills are composed with Vigenère and Beaufort. A cell that never puts two cribs on one key letter is vacuous. A cell the cribs determine completely is decrypted. The width-21 keyed columnar search and the ascending triangle are budgeted; an unfinished cell stays inconclusive.
+
+The shared-alphabet search is Quagmire III: one unknown alphabet, one shift per residue, indexes distinct. One letter is pinned at index 0 because adding a constant to every index does not change a difference. The same search accepts K1 at period 10 and a synthetic period-8 shift, and it rejects K4 at period 8. An arbitrary tableau is weaker. Each key letter is its own permutation. Crib pairs freeze that permutation and simulated annealing only swaps the unfixed images, on K4 and on random ciphertext.
+
 ## What a human reviewer should check
 
 1. The 0-based slices `[21:34]` and `[63:74]` against a photograph or a second transcription, before trusting any elimination.
@@ -204,3 +216,6 @@ The masks are one permutation each: rail fence with 2–15 rails, boustrophedon 
 - *WIRED*, 24 October 2025, "Inside the Messy, Accidental Kryptos Reveal."
 - Artnet News, 24 November 2025, on the RR Auction sale and the seal until 2075.
 - Elonka Dunin, quoted in *Scientific American* (16 October 2025), on plaintext versus method.
+- Richard Bean, "Cryptodiagnosis of Kryptos K4," HistoCrypt 2021. Width-21 vertical bigrams and the Gromark discussion.
+- kryptosbot.com, findings as of 16 December 2026, on which repeating-key lengths an arbitrary fixed table can still fit.
+- nitsuah/kryptos, status of 30 September 2026, including the Hill 2×2–4×4 negatives this repository cites and does not re-run.

@@ -24,3 +24,6 @@ that K4 has been solved.
 | `20261219T104208Z` | `k4-wave2-masking` | `K4` | `pending_human_review` | `20261219T104208Z_k4-wave2-masking.json` | `20261219T104208Z_k4-wave2-masking.md` |
 | `20261219T104208Z` | `k4-wave2-quagmire` | `K4` | `pending_human_review` | `20261219T104208Z_k4-wave2-quagmire.json` | `20261219T104208Z_k4-wave2-quagmire.md` |
 | `20261219T104208Z` | `k4-wave2-running-key` | `K4` | `pending_human_review` | `20261219T104208Z_k4-wave2-running-key.json` | `20261219T104208Z_k4-wave2-running-key.md` |
+| `20261219T113449Z` | `k4-wave3-fault-tolerant` | `K4` | `pending_human_review` | `20261219T113449Z_k4-wave3-fault-tolerant.json` | `20261219T113449Z_k4-wave3-fault-tolerant.md` |
+| `20261219T113545Z` | `k4-wave3-width21-and-resets` | `K4` | `pending_human_review` | `20261219T113545Z_k4-wave3-width21-and-resets.json` | `20261219T113545Z_k4-wave3-width21-and-resets.md` |
+| `20261219T113558Z` | `k4-wave3-periods-8-13` | `K4` | `pending_human_review` | `20261219T113558Z_k4-wave3-periods-8-13.json` | `20261219T113558Z_k4-wave3-periods-8-13.md` |
