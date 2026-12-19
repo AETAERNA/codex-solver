@@ -1,0 +1,14 @@
+{
+  "schema": "codex-solver.manifest.v1",
+  "note": "SHA-256 of the data files this toolkit reads. The manifest does not hash itself. Recompute with hashlib.sha256 of the raw bytes.",
+  "files": {
+    "data/kryptos.json": {
+      "sha256": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+      "bytes": 12076
+    },
+    "data/english_model.json": {
+      "sha256": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+      "bytes": 219306
+    }
+  }
+}

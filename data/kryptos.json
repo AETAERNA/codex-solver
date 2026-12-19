@@ -1,0 +1,209 @@
+{
+  "schema": "codex-solver.kryptos.v1",
+  "sculpture": {
+    "title": "Kryptos",
+    "artist": "Jim Sanborn",
+    "year": 1990,
+    "site": "CIA Headquarters courtyard, Langley, Virginia",
+    "panel_character_count": 869,
+    "panel_letter_count": 865,
+    "panel_question_marks": 4,
+    "note": "The left-hand ciphertext panel is 865 letters and 4 question marks. K1 63 letters, K2 369 letters plus 3 question marks, K3 336 letters plus the separator question mark, K4 97 letters."
+  },
+  "alphabets": {
+    "kryptos": "KRYPTOSABCDEFGHIJLMNQUVWXZ",
+    "standard": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "kryptos_construction": "Keyword KRYPTOS, duplicates removed (there are none), then the unused letters of A\u2013Z in order. This is the alphabet on the right-hand tableau."
+  },
+  "provenance": [
+    {
+      "name": "Sculpture panel transcription",
+      "url": "https://kryptosdashboard.com/quick-ref/",
+      "role": "Line breaks and continuous ciphertext cross-check"
+    },
+    {
+      "name": "Wikipedia, Kryptos",
+      "url": "https://en.wikipedia.org/wiki/Kryptos",
+      "role": "Consolidated history, 869-character count, crib chronology"
+    },
+    {
+      "name": "New York Times, November 2010",
+      "role": "BERLIN at 1-based positions 64\u201369"
+    },
+    {
+      "name": "New York Times, 20 November 2014",
+      "role": "CLOCK at 1-based positions 70\u201374"
+    },
+    {
+      "name": "New York Times, 29 January 2020",
+      "url": "https://www.nytimes.com/interactive/2020/01/29/climate/kryptos-sculpture-final-clue.html",
+      "role": "NORTHEAST at 1-based positions 26\u201334"
+    },
+    {
+      "name": "Klaus Schmeh, Cipherbrain, 24 August 2020",
+      "url": "https://scienceblogs.de/klausis-krypto-kolumne/2020/08/24/jim-sanborn-publishes-another-new-kryptos-clue/",
+      "role": "EAST at 1-based positions 22\u201325"
+    },
+    {
+      "name": "Scientific American, 16 October 2025",
+      "url": "https://www.scientificamerican.com/article/a-solution-to-the-cias-kryptos-code-is-found-after-35-years/",
+      "role": "Archive recovery of the unpublished plaintext; method not published"
+    },
+    {
+      "name": "WIRED, 24 October 2025",
+      "url": "https://www.wired.com/story/kryptos-code-reveal/",
+      "role": "Account of the 3 September 2025 discovery"
+    },
+    {
+      "name": "Artnet News, 24 November 2025",
+      "url": "https://news.artnet.com/art-world/cia-kryptos-sculpture-code-auction-2677451",
+      "role": "Auction price and the seal until 2075"
+    }
+  ],
+  "k4_archive": {
+    "plaintext_status": "recovered from Sanborn's Smithsonian papers on 3 September 2025 by Jarett Kobek and Richard Byrne; confirmed by Sanborn; not published",
+    "method_status": "publicly unbroken. The archive scraps showed the plaintext, not the encryption procedure.",
+    "seal": "Smithsonian Archives of American Art files sealed for 50 years, until 2075",
+    "auction": "RR Auction, November 2025, reported sale price 962500 USD for Sanborn's private archive",
+    "this_repository": "Stores only the public ciphertext and the four public crib anchors. It does not store a reconstructed or leaked K4 plaintext."
+  },
+  "sections": {
+    "K1": {
+      "ciphertext": "EMUFPHZLRFAXYUSDJKZLDKRNSHGNFIVJYQTQUXQBQVYUVLLTREVJYQTMKYRDMFD",
+      "panel_lines": [
+        "EMUFPHZLRFAXYUSDJKZLDKRNSHGNFIVJ",
+        "YQTQUXQBQVYUVLLTREVJYQTMKYRDMFD"
+      ],
+      "length": 63,
+      "method": "KRYPTOS-alphabet Vigen\u00e8re (Quagmire III)",
+      "key": "PALIMPSEST",
+      "plaintext": "BETWEENSUBTLESHADINGANDTHEABSENCEOFLIGHTLIESTHENUANCEOFIQLUSION",
+      "reading": "BETWEEN SUBTLE SHADING AND THE ABSENCE OF LIGHT LIES THE NUANCE OF IQLUSION",
+      "notes": "IQLUSION is the ciphertext's reading. Sanborn has described the K1 and K2 misspellings as deliberate."
+    },
+    "K2": {
+      "ciphertext_carved": "VFPJUDEEHZWETZYVGWHKKQETGFQJNCEGGWHKK?DQMCPFQZDQMMIAGPFXHQRLGTIMVMZJANQLVKQEDAGDVFRPJUNGEUNAQZGZLECGYUXUEENJTBJLBQCRTBJDFHRRYIZETKZEMVDUFKSJHKFWHKUWQLSZFTIHHDDDUVH?DWKBFUFPWNTDFIYCUQZEREEVLDKFEZMOQQJLTTUGSYQPFEUNLAVIDXFLGGTEZ?FKZBSFDQVGOGIPUFXHHDRKFFHQNTGPUAECNUVPDJMQCLQUMUNEDFQELZZVRRGKFFVOEEXBDMVPNFQXEZLGREDNQFMPNZGLFLPMRJQYALMGNUVPDXVKPDQUMEBEDMHDAFMJGZNUPLGEWJLLAETG",
+      "panel_lines": [
+        "VFPJUDEEHZWETZYVGWHKKQETGFQJNCE",
+        "GGWHKK?DQMCPFQZDQMMIAGPFXHQRLG",
+        "TIMVMZJANQLVKQEDAGDVFRPJUNGEUNA",
+        "QZGZLECGYUXUEENJTBJLBQCRTBJDFHRR",
+        "YIZETKZEMVDUFKSJHKFWHKUWQLSZFTI",
+        "HHDDDUVH?DWKBFUFPWNTDFIYCUQZERE",
+        "EVLDKFEZMOQQJLTTUGSYQPFEUNLAVIDX",
+        "FLGGTEZ?FKZBSFDQVGOGIPUFXHHDRKF",
+        "FHQNTGPUAECNUVPDJMQCLQUMUNEDFQ",
+        "ELZZVRRGKFFVOEEXBDMVPNFQXEZLGRE",
+        "DNQFMPNZGLFLPMRJQYALMGNUVPDXVKP",
+        "DQUMEBEDMHDAFMJGZNUPLGEWJLLAETG"
+      ],
+      "length_carved_characters": 372,
+      "length_carved_letters": 369,
+      "question_marks": 3,
+      "question_mark_rule": "A '?' is plaintext punctuation left in the ciphertext. It is not encrypted and it does not advance the key.",
+      "method": "KRYPTOS-alphabet Vigen\u00e8re (Quagmire III)",
+      "key": "ABSCISSA",
+      "plaintext_from_carved": "ITWASTOTALLYINVISIBLEHOWSTHATPOSSIBLE?THEYUSEDTHEEARTHSMAGNETICFIELDXTHEINFORMATIONWASGATHEREDANDTRANSMITTEDUNDERGRUUNDTOANUNKNOWNLOCATIONXDOESLANGLEYKNOWABOUTTHIS?THEYSHOULDITSBURIEDOUTTHERESOMEWHEREXWHOKNOWSTHEEXACTLOCATION?ONLYWWTHISWASHISLASTMESSAGEXTHIRTYEIGHTDEGREESFIFTYSEVENMINUTESSIXPOINTFIVESECONDSNORTHSEVENTYSEVENDEGREESEIGHTMINUTESFORTYFOURSECONDSWESTIDBYROWS",
+      "omitted_ciphertext_letter": {
+        "letter": "S",
+        "index_0based": 364,
+        "context_carved": "GZNUPLGEWJLLAETG",
+        "context_corrected": "GZNUPLGESWJLLAETG",
+        "why": "Sanborn, April 2006: an S was omitted from the copper. Inserting it here is the unique index that preserves the K2 prefix and changes WESTIDBYROWS into WESTXLAYERTWO."
+      },
+      "ciphertext_corrected": "VFPJUDEEHZWETZYVGWHKKQETGFQJNCEGGWHKK?DQMCPFQZDQMMIAGPFXHQRLGTIMVMZJANQLVKQEDAGDVFRPJUNGEUNAQZGZLECGYUXUEENJTBJLBQCRTBJDFHRRYIZETKZEMVDUFKSJHKFWHKUWQLSZFTIHHDDDUVH?DWKBFUFPWNTDFIYCUQZEREEVLDKFEZMOQQJLTTUGSYQPFEUNLAVIDXFLGGTEZ?FKZBSFDQVGOGIPUFXHHDRKFFHQNTGPUAECNUVPDJMQCLQUMUNEDFQELZZVRRGKFFVOEEXBDMVPNFQXEZLGREDNQFMPNZGLFLPMRJQYALMGNUVPDXVKPDQUMEBEDMHDAFMJGZNUPLGESWJLLAETG",
+      "plaintext_from_corrected": "ITWASTOTALLYINVISIBLEHOWSTHATPOSSIBLE?THEYUSEDTHEEARTHSMAGNETICFIELDXTHEINFORMATIONWASGATHEREDANDTRANSMITTEDUNDERGRUUNDTOANUNKNOWNLOCATIONXDOESLANGLEYKNOWABOUTTHIS?THEYSHOULDITSBURIEDOUTTHERESOMEWHEREXWHOKNOWSTHEEXACTLOCATION?ONLYWWTHISWASHISLASTMESSAGEXTHIRTYEIGHTDEGREESFIFTYSEVENMINUTESSIXPOINTFIVESECONDSNORTHSEVENTYSEVENDEGREESEIGHTMINUTESFORTYFOURSECONDSWESTXLAYERTWO",
+      "reading_corrected": "IT WAS TOTALLY INVISIBLE HOWS THAT POSSIBLE ? THEY USED THE EARTHS MAGNETIC FIELD X THE INFORMATION WAS GATHERED AND TRANSMITTED UNDERGRUUND TO AN UNKNOWN LOCATION X DOES LANGLEY KNOW ABOUT THIS ? THEY SHOULD ITS BURIED OUT THERE SOMEWHERE X WHO KNOWS THE EXACT LOCATION ? ONLY WW THIS WAS HIS LAST MESSAGE X THIRTY EIGHT DEGREES FIFTY SEVEN MINUTES SIX POINT FIVE SECONDS NORTH SEVENTY SEVEN DEGREES EIGHT MINUTES FORTY FOUR SECONDS WEST X LAYER TWO",
+      "notes": "UNDERGRUUND is what the copper decrypts (ciphertext R for the worksheet's E). The coordinate sentence is 38 degrees 57 minutes 6.5 seconds north, 77 degrees 8 minutes 44 seconds west."
+    },
+    "K3": {
+      "ciphertext": "ENDYAHROHNLSRHEOCPTEOIBIDYSHNAIACHTNREYULDSLLSLLNOHSNOSMRWXMNETPRNGATIHNRARPESLNNELEBLPIIACAEWMTWNDITEENRAHCTENEUDRETNHAEOETFOLSEDTIWENHAEIOYTEYQHEENCTAYCREIFTBRSPAMHHEWENATAMATEGYEERLBTEEFOASFIOTUETUAEOTOARMAEERTNRTIBSEDDNIAAHTTMSTEWPIEROAGRIEWFEBAECTDDHILCEIHSITEGOEAOSDDRYDLORITRKLMLEHAGTDHARDPNEOHMGFMFEUHEECDMRIPFEIMEHNLSSTTRTVDOHW?",
+      "panel_lines": [
+        "ENDYAHROHNLSRHEOCPTEOIBIDYSHNAIA",
+        "CHTNREYULDSLLSLLNOHSNOSMRWXMNE",
+        "TPRNGATIHNRARPESLNNELEBLPIIACAE",
+        "WMTWNDITEENRAHCTENEUDRETNHAEOE",
+        "TFOLSEDTIWENHAEIOYTEYQHEENCTAYCR",
+        "EIFTBRSPAMHHEWENATAMATEGYEERLB",
+        "TEEFOASFIOTUETUAEOTOARMAEERTNRTI",
+        "BSEDDNIAAHTTMSTEWPIEROAGRIEWFEB",
+        "AECTDDHILCEIHSITEGOEAOSDDRYDLORIT",
+        "RKLMLEHAGTDHARDPNEOHMGFMFEUHE",
+        "ECDMRIPFEIMEHNLSSTTRTVDOHW?"
+      ],
+      "transposed_letters": 336,
+      "terminal_question_mark": "Panel separator immediately before K4. It is not a cell of the 14\u00d724 or 42\u00d78 rectangle.",
+      "method": "Two clockwise quarter-turns. Decrypt: width 24, then width 8. Encode: width 42, then width 14. Widths 8 then 24 decrypt to the same string.",
+      "plaintext": "SLOWLYDESPARATLYSLOWLYTHEREMAINSOFPASSAGEDEBRISTHATENCUMBEREDTHELOWERPARTOFTHEDOORWAYWASREMOVEDWITHTREMBLINGHANDSIMADEATINYBREACHINTHEUPPERLEFTHANDCORNERANDTHENWIDENINGTHEHOLEALITTLEIINSERTEDTHECANDLEANDPEEREDINTHEHOTAIRESCAPINGFROMTHECHAMBERCAUSEDTHEFLAMETOFLICKERBUTPRESENTLYDETAILSOFTHEROOMWITHINEMERGEDFROMTHEMISTXCANYOUSEEANYTHINGQ",
+      "reading": "SLOWLY DESPARATLY SLOWLY THE REMAINS OF PASSAGE DEBRIS THAT ENCUMBERED THE LOWER PART OF THE DOORWAY WAS REMOVED WITH TREMBLING HANDS I MADE A TINY BREACH IN THE UPPER LEFT HAND CORNER AND THEN WIDENING THE HOLE A LITTLE I INSERTED THE CANDLE AND PEERED IN THE HOT AIR ESCAPING FROM THE CHAMBER CAUSED THE FLAME TO FLICKER BUT PRESENTLY DETAILS OF THE ROOM WITHIN EMERGED FROM THE MIST X CAN YOU SEE ANYTHING Q",
+      "notes": "DESPARATLY is the spelling on the plaintext. The passage paraphrases Howard Carter's account of opening Tutankhamun's tomb. The final Q corresponds to Carter's question, and the panel '?' is the punctuation after it."
+    },
+    "K4": {
+      "ciphertext": "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR",
+      "panel_lines": [
+        "OBKR",
+        "UOXOGHULBSOLIFBBWFLRVQQPRNGKSSO",
+        "TWTQSJQSSEKZZWATJKLUDIAWINFBNYP",
+        "VTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR"
+      ],
+      "length": 97,
+      "method": "unpublished",
+      "cribs": [
+        {
+          "plaintext": "EASTNORTHEAST",
+          "start_1based": 22,
+          "end_1based_inclusive": 34,
+          "start_0based": 21,
+          "end_0based_inclusive": 33,
+          "ciphertext_at_span": "FLRVQQPRNGKSS",
+          "parts": [
+            {
+              "plaintext": "EAST",
+              "start_1based": 22,
+              "end_1based_inclusive": 25,
+              "released": "August 2020",
+              "source": "Sanborn, confirmed via Cipherbrain 24 August 2020"
+            },
+            {
+              "plaintext": "NORTHEAST",
+              "start_1based": 26,
+              "end_1based_inclusive": 34,
+              "released": "29 January 2020",
+              "source": "New York Times"
+            }
+          ]
+        },
+        {
+          "plaintext": "BERLINCLOCK",
+          "start_1based": 64,
+          "end_1based_inclusive": 74,
+          "start_0based": 63,
+          "end_0based_inclusive": 73,
+          "ciphertext_at_span": "NYPVTTMZFPK",
+          "parts": [
+            {
+              "plaintext": "BERLIN",
+              "start_1based": 64,
+              "end_1based_inclusive": 69,
+              "released": "November 2010",
+              "source": "New York Times"
+            },
+            {
+              "plaintext": "CLOCK",
+              "start_1based": 70,
+              "end_1based_inclusive": 74,
+              "released": "20 November 2014",
+              "source": "New York Times"
+            }
+          ]
+        }
+      ],
+      "indexing_note": "1-based positions are the ones Sanborn and the New York Times published. 0-based start = 1-based start minus 1. EASTNORTHEAST occupies 0-based indexes 21 through 33 inclusive, slice [21:34]. BERLINCLOCK occupies 0-based indexes 63 through 73 inclusive, slice [63:74].",
+      "self_encryptions_1based": [
+        33,
+        74
+      ],
+      "notes": "Position 33 (1-based) is S in both plaintext and ciphertext. Position 74 is K in both. A cipher that cannot encrypt a letter to itself is incompatible with these two cribs."
+    }
+  }
+}
