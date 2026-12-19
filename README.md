@@ -60,3 +60,25 @@ Exact keys and previews are in `logs/`. Under the Austen trigram model, K1 score
 ## Hashes
 
 `python -c "from src.data_loader import verify_manifest; verify_manifest()"` checks `data/manifest.json`. Details and source URLs are in [`data/README.md`](data/README.md).
+
+## Michel de Seure 1559, no. 5 (BnF NAF 6638)
+
+A second target: a 16th-century French diplomatic cipher, 4,269 signs. The key in `data/seure1559/key_frozen.tsv` was built from the f041 crib and images 47–52 and frozen before the blind images 53–55 were decoded. On the blind pages the strict 1-to-1 decoding reaches cov3 **0.7868** (0 of 1,000 shuffled-key nulls as good or better, p = 0.0010) and 5-gram **4.1704** bits per character (4 of 1,000, p = 0.0050). The letter is **substantially read, not fully read**; see [`docs/SEURE1559_EDITION.md`](docs/SEURE1559_EDITION.md) for the French and English edition and the limits.
+
+| Path | Role |
+|---|---|
+| `data/seure1559/` | Transcriptions, frozen key, working table, crib clear text, 16th-century French model, `PROVENANCE.md` |
+| `src/seure1559.py` | Strict decoder, `S018` cancellation, 4-sign contextual disambiguator, blind evaluation, CLI |
+| `scripts/seure1559_log.py` | Writes the two paired Seure logs |
+| `tests/test_seure1559.py` | Hashes, cancellation, crib, blind phrases and nulls, disambiguator scope |
+
+```bash
+python -m src.seure1559 verify
+python -m src.seure1559 crib
+python -m src.seure1559 decode train
+python -m src.seure1559 decode blind --disambiguate
+python -m src.seure1559 evaluate
+python -m scripts.seure1559_log
+```
+
+The 4-sign disambiguator is post hoc and reported separately from the blind test. It only lets `C_tt_gras` (t/le), `C_g` (p/il), `S028` (y/t) and `S111` (uous/d) take a second reading. It improves the model scores but makes some wrong choices.
