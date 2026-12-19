@@ -9,6 +9,10 @@
     "data/english_model.json": {
       "sha256": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
       "bytes": 219306
+    },
+    "data/english_quadgrams.npy": {
+      "sha256": "91952a4b0d023e78c53235070a1d844f907bae5e8130b1565a885a51c2302b18",
+      "bytes": 1828032
     }
   }
 }

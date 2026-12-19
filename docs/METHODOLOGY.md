@@ -147,6 +147,55 @@ Reference scores from the positive controls, same model:
 
 The null for a crib-constrained key has two pieces. Uniform random 97-letter strings estimate the score of noise. Crib-preserved strings keep `EASTNORTHEAST` and `BERLINCLOCK` in place and randomize every other letter, because those 24 letters are already English and would inflate a score that is not otherwise English. Periods 27–29 are completed exhaustively when at most three key letters are free (`26³ = 17,576` keys). The reported value is the maximum in that finite set, not a hill-climb. Periods with four or more free letters are left as underdetermined rather than partially searched and then described as best.
 
+## Wave 2 families
+
+Wave 1 left the columnar-plus-periodic box with cells the node budget did not finish, and with crib-consistent cells that were not scored. Wave 2 decides the unfinished cells by enumerating column orders (9! and 10! are finite) and scores every crib-consistent completion. It then tests hand-cipher families that fit a 1989–1990 collaboration between an artist and a CIA cryptographer. None of these tests uses the unpublished 2025 archive plaintext.
+
+### Composite scores and the null
+
+Unfixed key letters are filled by coordinate ascent on the trigram score. Quadgram score and word coverage are measured after that, not searched for. Two nulls are reported:
+
+- **Crib-preserved.** The 24 crib letters stay put and the other 73 letters are uniform random. This is the distribution a string gets for free by containing `EASTNORTHEAST` and `BERLINCLOCK`.
+- **Matched optimizer.** The same ascent is rerun after the ciphertext letters that the cribs do not determine have been replaced at random. The candidate and the null receive the same search.
+
+Beating only the first null is what a search does to noise. A solve has to clear both, land near the K1 trigram score (about −11.1), and segment with word coverage at least 0.60 on all 97 letters.
+
+### Gromark
+
+The ACA Gromark extends a 5-digit primer by `d[i] = (d[i−5] + d[i−4]) mod 10`. The running symbol is a digit, so it can apply only ten shifts. An alphabet offset adds one constant to every digit, and a phase reads the stream a few places later. If the 24 required shifts do not fit in any ten-wide arc of the residue circle, every primer fails. That is an exhaustive case split, not a sample. Offsets that do fit are checked for all 100,000 primers and phases 0–9, on both alphabets and all three tableau equations.
+
+### Progressive keys
+
+Per letter, `K_i = base + i·delta` with `delta` from 1 to 25. One crib fixes the base, and the other 23 cribs accept or kill that delta. The plaintext is then fully determined. Per period, a length-`p` key (periods 1–30) is increased by `delta` on every repeat: `K_i = base[i mod p] + (i // p)·delta`. Residues that disagree are eliminated. Delta 0 is ordinary periodic encryption and was already tested.
+
+### Running key
+
+On each tableau the crib spans determine the key letters exactly: 13 letters for positions 21–33 and 11 letters for positions 63–73. Those strings are scored for trigrams, dictionary words, and IoC. The same required letters are slid across K1–K3 plaintexts and ciphertexts, forward and reversed, with and without repetition. A total alignment would decrypt K4 and face the solve gate above.
+
+### Quagmire I–IV
+
+The keyed alphabets are unknown. Quagmire I mixes the plaintext alphabet only, II mixes the ciphertext alphabet only, III uses one mixed alphabet for both (K1 and K2 are this family with the alphabet fixed as KRYPTOS), and IV uses two. In every kind one key letter is a bijection, so a residue that sends one plaintext letter to two ciphertext letters is impossible. The equal-shift equations that remain are projected mod 2 and mod 13. Either inconsistent projection eliminates the period. A period that survives is not a recovered alphabet.
+
+### Bifid and trifid
+
+A 5×5 bifid with I and J merged writes one of 25 letters. K4 uses 26 distinct letters, including both I and J, so every period from 2 to 97 and every such square is impossible. A trifid square has 27 cells (26 letters plus a spare symbol). For the alphabetical square and the KRYPTOS square, each period from 2 to 97 is checked by writing plaintext coordinates as layer, row, then column and re-reading them as ciphertext triples. A disagreement on a coordinate the cribs determine eliminates that square and period. Absence of a disagreement is not a solved square.
+
+### Masks
+
+The masks are one permutation each: rail fence with 2–15 rails, boustrophedon and clockwise spiral reads at widths 2–20, and every decimation step coprime to 97 (all of them, since 97 is prime). After the permutation, the Wave 1 periodic test is applied for periods 1–30, both orders, both alphabets, and all three families. Only cells whose key is fully fixed by the cribs are decrypted and scored. Underdetermined consistent cells are counted. They are not hill-climbed.
+
+## Wave 3X
+
+Wave 3X does not search null deletion. The archived K4 plaintext is 97 characters, the same length as the ciphertext, so a model whose plaintext is `97 − k` letters is the wrong length. Hill ciphers of size 2×2 through 4×4 are not re-run; that negative is nitsuah/kryptos (September 2026) and is cited, not reproduced, in `docs/K4_LITERATURE_AUDIT.md`.
+
+The new tests allow the two faults Sanborn actually made on the earlier sections: one or two crib letters wrong, and one key step skipped or doubled. A hit is then scored on the letters that are not cribs. The null is the same search on random 97-letter strings. Beating that null by a fraction of a bit, with word coverage near 0.3, is not a solve. The solve gate is unchanged: 97 letters, word coverage at least 0.60, trigram within 0.75 of K1, and a non-crib quadgram above the matched null.
+
+Gromark's digit key covers only ten shifts. If every alphabet offset leaves three or more cribs outside that arc, every primer fails and the 100,000 primers are not enumerated. The log records the resulting upper bound.
+
+Width 21 is Bean's grid (HistoCrypt 2021): 76 vertical bigrams, counted on 8,000 uniform shuffles of these 97 letters. Routes, AMSCO, Myszkowski, and triangular fills are composed with Vigenère and Beaufort. A cell that never puts two cribs on one key letter is vacuous. A cell the cribs determine completely is decrypted. The width-21 keyed columnar search and the ascending triangle are budgeted; an unfinished cell stays inconclusive.
+
+The shared-alphabet search is Quagmire III: one unknown alphabet, one shift per residue, indexes distinct. One letter is pinned at index 0 because adding a constant to every index does not change a difference. The same search accepts K1 at period 10 and a synthetic period-8 shift, and it rejects K4 at period 8. An arbitrary tableau is weaker. Each key letter is its own permutation. Crib pairs freeze that permutation and simulated annealing only swaps the unfixed images, on K4 and on random ciphertext.
+
 ## What a human reviewer should check
 
 1. The 0-based slices `[21:34]` and `[63:74]` against a photograph or a second transcription, before trusting any elimination.
@@ -167,3 +216,6 @@ The null for a crib-constrained key has two pieces. Uniform random 97-letter str
 - *WIRED*, 24 October 2025, "Inside the Messy, Accidental Kryptos Reveal."
 - Artnet News, 24 November 2025, on the RR Auction sale and the seal until 2075.
 - Elonka Dunin, quoted in *Scientific American* (16 October 2025), on plaintext versus method.
+- Richard Bean, "Cryptodiagnosis of Kryptos K4," HistoCrypt 2021. Width-21 vertical bigrams and the Gromark discussion.
+- kryptosbot.com, findings as of 16 December 2026, on which repeating-key lengths an arbitrary fixed table can still fit.
+- nitsuah/kryptos, status of 30 September 2026, including the Hill 2×2–4×4 negatives this repository cites and does not re-run.

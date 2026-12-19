@@ -6,6 +6,7 @@ Two hashed files, listed in [`manifest.json`](manifest.json). The manifest does 
 |---|---|
 | `kryptos.json` | K1–K4 ciphertexts, K1–K3 plaintexts, K4's 24 public crib letters, panel line breaks, and the provenance of each. |
 | `english_model.json` | Add-one character-trigram log probabilities and word counts, trained offline on a public-domain novel. |
+| `english_quadgrams.npy` | Add-one character-quadgram log probabilities, float32, same training text. |
 
 ## Kryptos ciphertexts
 
@@ -44,6 +45,7 @@ Accounts: [*Scientific American*, 16 October 2025](https://www.scientificamerica
 - SHA-256 of that download, as fetched for this build: `3f6bb9d6f78e0293b56acd4714dd68cb7d6d1d293402031ce9d5a216bcaf9d75`
 - Gutenberg header and footer removed. 563,924 letters `A–Z`. Trigrams use add-one smoothing over all 17,576 possible trigrams and are stored as base-2 log probabilities.
 - Word counts keep tokens of length at least 2 that occur at least 5 times (2,116 words).
+- Quadgrams are the same letter stream, stored as `data/english_quadgrams.npy` (456,976 add-one log2 probabilities).
 
 The model is English. It is the right null for K1–K4 and the wrong model for a French or Italian diplomatic cipher; see `docs/ROADMAP.md`.
 
@@ -55,3 +57,4 @@ Recompute with `python -c "from src.data_loader import verify_manifest; verify_m
 |---|---|
 | `data/kryptos.json` | `50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f` |
 | `data/english_model.json` | `ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4` |
+| `data/english_quadgrams.npy` | `91952a4b0d023e78c53235070a1d844f907bae5e8130b1565a885a51c2302b18` |

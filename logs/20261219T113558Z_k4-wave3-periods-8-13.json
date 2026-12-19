@@ -1,0 +1,186 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    },
+    {
+      "citation": "kryptosbot.com, December 2026 algebraic survey: for an arbitrary fixed letter table and a repeating key, the public claim is that only periods 8 and 13 still fit all 24 cribs. This log records what our own search was able to prove.",
+      "id": "kryptosbot2026"
+    }
+  ],
+  "decoded_preview": "shared p8 clashes=5 cov=0.216 quad=-19.839\nPFVPWGPNKLFQYUFEZPJKVEASTNORTHEABTSIVYUXINAGAJXDRDDVDOCOZDGTFEWBEULINCXYCZGSXJXJFMHYCAOIAYZAAJDTN\nshared p13 clashes=3 cov=0.165 quad=-19.840\nPHWXXDXNPPBWMYPJLRIBKEASTNORTHEASTMMIENYSUOHHKSNJRETDTAADYWYVRTBERLSNCLFCYJPGFIGSQQMIIYXWLVVNWFNG\ntableau p8 matches=24 cov=0.299 noncrib=-19.610\nGJZKZGSHJHBEYBOXAIPSFEASTNORTHEASTHIFQIRXNQAADLUFAAGRYFEAATVIEJBERLINCLOCKTUCDLNLWJJURDZRMRMADPTI\ntableau p13 matches=24 cov=0.320 noncrib=-19.961\nAIJJDJGATPTVOCFUOGGRFEASTNORTHEASTCLDYNCXOFKVIBYHCYSZUBMRIFKXXLBERLINCLOCKHUDATDIAWPEMKTQIKSEJGNF",
+  "experiment_id": "k4-wave3-periods-8-13",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "An unknown mixed alphabet at period 8 or 13 can satisfy the cribs, but the resulting text is not English.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "Shared-alphabet unsatisfiable periods: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 17, 21, 25]. Satisfiable: [27, 28, 29, 30]. Unresolved: [11, 12, 13, 16, 18, 19, 20, 22, 23, 24, 26]. Shared period 8 quadgram -19.839, crib clashes 5. Arbitrary tableau crib matches: [(8, 24, -19.61, 0.299), (13, 24, -19.961, 0.32)]. Tableau null 99th -19.775. Solved flag: False.",
+  "key_source": "Quagmire III mixed alphabet, one key index per residue, free residues frozen at 0",
+  "methods": [
+    "exact search for one shared mixed alphabet on periods 1-30, 4000-node budget, with forward checking",
+    "simulated annealing of that shared alphabet at periods 8 and 13, 2500 steps",
+    "arbitrary per-letter tableau at periods 8 and 13: crib pairs frozen, free images annealed 2500 steps",
+    "six shared-alphabet nulls at period 8 for 800 steps, and four arbitrary-tableau nulls at period 8 for 800 steps"
+  ],
+  "parameters": {
+    "null_draws": 6,
+    "periods": [
+      8,
+      13
+    ],
+    "steps": 5000
+  },
+  "quantitative_scores": {
+    "anneal": [
+      {
+        "crib_clashes": 5,
+        "crib_matches": 19,
+        "objective": -44.83920098365621,
+        "period": 8,
+        "quadgram_mean_log2": -19.839200983656212,
+        "seed": 8,
+        "steps": 2500,
+        "trigram_mean_log2": -16.83533887368423,
+        "word_coverage": 0.21649484536082475
+      },
+      {
+        "crib_clashes": 3,
+        "crib_matches": 21,
+        "objective": -34.83988978000397,
+        "period": 13,
+        "quadgram_mean_log2": -19.839889780003976,
+        "seed": 13,
+        "steps": 2500,
+        "trigram_mean_log2": -16.459153631578964,
+        "word_coverage": 0.16494845360824742
+      }
+    ],
+    "arbitrary_tableau": [
+      {
+        "crib_matches": 24,
+        "noncrib_quadgram_mean_log2": -19.61042395234108,
+        "objective": -19.72243972534829,
+        "period": 8,
+        "quadgram_mean_log2": -19.72243972534829,
+        "seed": 8,
+        "steps": 2500,
+        "structural_clashes": 0,
+        "trigram_mean_log2": -15.53884545263159,
+        "word_coverage": 0.29896907216494845
+      },
+      {
+        "crib_matches": 24,
+        "noncrib_quadgram_mean_log2": -19.961406707763672,
+        "objective": -19.961406707763672,
+        "period": 13,
+        "quadgram_mean_log2": -19.961406707763672,
+        "seed": 13,
+        "steps": 2500,
+        "structural_clashes": 0,
+        "trigram_mean_log2": -15.87177921052632,
+        "word_coverage": 0.31958762886597936
+      }
+    ],
+    "arbitrary_tableau_null_period8_noncrib_quadgram": {
+      "maximum": -19.774799183011055,
+      "mean": -19.869721800088882,
+      "percentile_99": -19.774993445575237,
+      "samples": 4
+    },
+    "null_period8_quadgram": {
+      "maximum": -19.843934962090024,
+      "mean": -19.92335297537188,
+      "percentile_99": -19.84426601693985,
+      "samples": 6
+    },
+    "period8_beats_null_99": true,
+    "satisfiable_periods": [
+      27,
+      28,
+      29,
+      30
+    ],
+    "solved": false,
+    "unresolved_periods": [
+      11,
+      12,
+      13,
+      16,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      26
+    ],
+    "unsatisfiable_periods": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      14,
+      15,
+      17,
+      21,
+      25
+    ]
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T113558Z",
+  "why_and_how": "A repeating key on one mixed alphabet is Quagmire III: the difference between the ciphertext letter's alphabet index and the plaintext letter's index is constant for each residue, and the indexes are distinct. The search pins one letter at index 0 (adding a constant to every index does not change a difference) and propagates the forced indexes. It was checked on K1's period-10 alphabet and on a synthetic period-8 shift before it was trusted on K4. An arbitrary tableau is weaker: each key letter may be its own permutation. Crib pairs freeze that permutation and the annealer only swaps the unfixed images. The same anneal is run on random ciphertext. A score that does not beat that null, or that misses a crib, is not a solve. Six and four nulls are small controls."
+}

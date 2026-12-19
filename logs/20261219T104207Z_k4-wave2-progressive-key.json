@@ -1,0 +1,128 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "Per-character survivors, if any, are fully determined plaintexts and are scored in the JSON.",
+  "experiment_id": "k4-wave2-progressive-key",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "No progressive-key Vigen\u00e8re, Beaufort, or variant Beaufort carries the 24 cribs.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "Per-character counts are the number of deltas, out of 25, that decrypt every crib. Per-period counts are eliminated cells out of 750 (30 periods \u00d7 25 deltas) per model. Solved flag: False.",
+  "key_source": "base key plus a fixed step delta in 1..25, either every letter or every period repeat",
+  "methods": [
+    "per-character: K_i = base + i*delta",
+    "per-period: K_i = base[i mod p] + (i // p)*delta, periods 1-30",
+    "both alphabets and three families"
+  ],
+  "parameters": {
+    "deltas": [
+      1,
+      25
+    ],
+    "periods": [
+      1,
+      30
+    ]
+  },
+  "quantitative_scores": {
+    "models": {
+      "kryptos:beaufort": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      },
+      "kryptos:varbeaufort": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      },
+      "kryptos:vigenere": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      },
+      "standard:beaufort": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      },
+      "standard:varbeaufort": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      },
+      "standard:vigenere": {
+        "per_character_details": [],
+        "per_character_survivors": 0,
+        "per_period_cells": 750,
+        "per_period_eliminated": 674,
+        "per_period_survivor_count": 76
+      }
+    },
+    "solved": false
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T104207Z",
+  "why_and_how": "A per-character progressive key is fixed by one crib and a delta: every later crib either agrees or kills that delta. A per-period progressive key allows a different base letter on each residue, but the same residue must agree after the delta steps are removed. Both checks are exhaustive inside deltas 1..25 and periods 1..30. Delta 0 is ordinary Vigen\u00e8re and was already tested."
+}

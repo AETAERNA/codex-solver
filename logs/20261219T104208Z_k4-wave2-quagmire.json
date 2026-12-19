@@ -1,0 +1,233 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "No plaintext. A period with no contradiction is not an alphabet and not a solution.",
+  "experiment_id": "k4-wave2-quagmire",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "No unknown keyed alphabet makes Quagmire I\u2013IV consistent with the cribs at periods 1\u201326.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "Eliminated period counts: I 18/26, II 19/26, III 14/26, IV 14/26. Periods listed as no_contradiction were not eliminated by these tests. They are not readings.",
+  "key_source": "unknown mixed alphabet or alphabets, plus one shift per residue",
+  "methods": [
+    "bijection test: one key letter cannot encrypt one plaintext letter to two ciphertext letters",
+    "equal-shift equations projected mod 2 and mod 13",
+    "Quagmire I, II, III, and IV",
+    "periods 1-26"
+  ],
+  "parameters": {
+    "kinds": [
+      "I",
+      "II",
+      "III",
+      "IV"
+    ],
+    "periods": [
+      1,
+      26
+    ]
+  },
+  "quantitative_scores": {
+    "I": {
+      "eliminated_periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        21,
+        22,
+        25
+      ],
+      "n_eliminated": 18,
+      "no_contradiction_periods": [
+        13,
+        16,
+        18,
+        19,
+        20,
+        23,
+        24,
+        26
+      ],
+      "reasons": {
+        "inconsistent_mod_13": 3,
+        "inconsistent_mod_2": 1,
+        "key_letter_is_not_a_bijection": 14
+      }
+    },
+    "II": {
+      "eliminated_periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        21,
+        22,
+        25
+      ],
+      "n_eliminated": 19,
+      "no_contradiction_periods": [
+        13,
+        16,
+        19,
+        20,
+        23,
+        24,
+        26
+      ],
+      "reasons": {
+        "inconsistent_mod_13": 5,
+        "key_letter_is_not_a_bijection": 14
+      }
+    },
+    "III": {
+      "eliminated_periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        14,
+        15,
+        17,
+        21,
+        25
+      ],
+      "n_eliminated": 14,
+      "no_contradiction_periods": [
+        8,
+        11,
+        12,
+        13,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26
+      ],
+      "reasons": {
+        "key_letter_is_not_a_bijection": 14
+      }
+    },
+    "IV": {
+      "eliminated_periods": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        14,
+        15,
+        17,
+        21,
+        25
+      ],
+      "n_eliminated": 14,
+      "no_contradiction_periods": [
+        8,
+        11,
+        12,
+        13,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        26
+      ],
+      "reasons": {
+        "key_letter_is_not_a_bijection": 14
+      }
+    }
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T104208Z",
+  "why_and_how": "Quagmire I mixes the plaintext alphabet and leaves the ciphertext alphabet straight. Quagmire II does the opposite. Quagmire III uses one mixed alphabet for both, which is the K1/K2 family when that alphabet is the KRYPTOS alphabet; here the alphabet is unknown. Quagmire IV uses two unknown alphabets. In every kind a single key letter is a bijection, so a residue that maps one plaintext letter to two ciphertext letters is impossible for every alphabet. The remaining equal-shift equations are checked mod 2 and mod 13. Failure of either projection eliminates the period over the integers mod 26. Passing both is not a constructed alphabet."
+}

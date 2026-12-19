@@ -127,14 +127,69 @@ def segment_words(text: str, model: dict | None = None) -> dict[str, object]:
     }
 
 
+@lru_cache(maxsize=1)
+def load_quadgram_table() -> list[float]:
+    """Base-2 log probabilities for all 26^4 character quadgrams, add-one smoothed.
+
+    The table is ``data/english_quadgrams.npy`` (float32, length 456976), trained
+    on the same Austen text as the trigram model and checked via the manifest.
+    """
+    import numpy as np
+
+    from src.data_loader import repo_root, sha256_file, verify_manifest
+
+    manifest = verify_manifest()
+    relative = "data/english_quadgrams.npy"
+    if relative not in manifest["files"]:
+        raise KeyError(f"{relative} is not listed in data/manifest.json")
+    path = repo_root() / relative
+    actual = sha256_file(path)
+    expected = manifest["files"][relative]["sha256"]
+    if actual != expected:
+        raise RuntimeError(f"{relative} hash mismatch")
+    table = np.load(path)
+    if int(table.shape[0]) != 26 ** 4:
+        raise RuntimeError("quadgram table has the wrong length")
+    return [float(value) for value in table.tolist()]
+
+
+def _quadgram_index(a: str, b: str, c: str, d: str) -> int:
+    return (((((ord(a) - 65) * 26 + (ord(b) - 65)) * 26 + (ord(c) - 65)) * 26) + (ord(d) - 65))
+
+
+def quadgram_logprob(text: str, table: list[float] | None = None) -> dict[str, float | int]:
+    """Mean base-2 log probability of successive character quadgrams.
+
+    Quadgrams look one letter further than trigrams, so a string that only
+    matches English in short bursts scores worse here than a real sentence.
+    """
+    logs = table if table is not None else load_quadgram_table()
+    letters = "".join(ch for ch in text.upper() if "A" <= ch <= "Z")
+    if len(letters) < 4:
+        return {"mean_log2": 0.0, "total_log2": 0.0, "n_quadgrams": 0, "n_letters": len(letters)}
+    total = 0.0
+    n = len(letters) - 3
+    for i in range(n):
+        total += logs[_quadgram_index(letters[i], letters[i + 1], letters[i + 2], letters[i + 3])]
+    return {
+        "mean_log2": total / n,
+        "total_log2": total,
+        "n_quadgrams": n,
+        "n_letters": len(letters),
+    }
+
+
 def english_summary(text: str, model: dict | None = None) -> dict[str, object]:
-    """Trigram and word-segmentation scores for one candidate plaintext."""
+    """Trigram, quadgram, and word-segmentation scores for one candidate plaintext."""
     payload = model or load_english_model()
     trigrams = trigram_logprob(text, payload)
+    quadgrams = quadgram_logprob(text)
     words = segment_words(text, payload)
     return {
         "trigram_mean_log2": trigrams["mean_log2"],
         "trigram_n": trigrams["n_trigrams"],
+        "quadgram_mean_log2": quadgrams["mean_log2"],
+        "quadgram_n": quadgrams["n_quadgrams"],
         "word_coverage": words["coverage"],
         "word_mean_log2_per_letter": words["mean_log2_per_letter"],
         "n_dictionary_words": words["n_dictionary_words"],
