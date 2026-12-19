@@ -38,6 +38,7 @@ def main() -> None:
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--min-count", type=int, default=5)
+    parser.add_argument("--quadgrams", type=Path, default=None)
     args = parser.parse_args()
 
     raw = args.source.read_text(encoding="utf-8", errors="replace")
@@ -90,6 +91,20 @@ def main() -> None:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"wrote {args.out} letters={len(letters)} words_kept={len(kept)}")
+
+    if args.quadgrams is not None:
+        import numpy as np
+
+        q_slots = 26 ** 4
+        q_counts = np.zeros(q_slots, dtype=np.int32)
+        ords = np.frombuffer(letters.encode("ascii"), dtype=np.uint8) - 65
+        idx = (((ords[:-3] * 26 + ords[1:-2]) * 26 + ords[2:-1]) * 26 + ords[3:]).astype(np.int32)
+        np.add.at(q_counts, idx, 1)
+        q_total = int(q_counts.sum())
+        q_log = np.log2((q_counts.astype(np.float64) + 1.0) / (q_total + q_slots)).astype(np.float32)
+        args.quadgrams.parent.mkdir(parents=True, exist_ok=True)
+        np.save(args.quadgrams, q_log)
+        print(f"wrote {args.quadgrams} quadgrams={q_slots} observations={q_total}")
 
 
 if __name__ == "__main__":

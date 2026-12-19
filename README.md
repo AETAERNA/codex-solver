@@ -40,6 +40,7 @@ python -m src.kryptos decode K3
 python -m src.kryptos cribs
 python -m src.kryptos profile K4
 python -m src.run_experiments
+python -m src.run_wave2
 python -m pytest
 ```
 
@@ -56,6 +57,16 @@ These are necessary conditions. A family that fails them cannot be the cipher. A
 - **Composites** of one columnar transposition and one periodic cipher were searched in a stated box: widths 2–10, periods 1–30, both orders, both alphabets, three families, 3,240 cells, node budget 40,000. The run recorded **2,907 eliminated**, **294 consistent**, and **39 inconclusive**. Consistent means the 24 cribs fit, not that the other 73 letters are English. Inconclusive is not a negative result.
 
 Exact keys and previews are in `logs/`. Under the Austen trigram model, K1 scores **−11.070**, corrected K2 **−11.588**, K3 **−10.901**, and the K4 ciphertext **−17.598**. The best exhaustive period-27 completion scores **−14.918**, which does not clear the best crib-preserved random string (**−14.944**) and sits well below the solved sections. K4's letter IoC is **0.036082** (random baseline 0.03846). Chi-squared against English is **571.02** (SciPy p ≈ 1.33×10⁻¹⁰⁴; Monte Carlo p = 0.00025 on 4,000 draws).
+
+## Wave 2
+
+`python -m src.run_wave2` closes the composite box and tests the hand-cipher families. Nothing in that run is a solution.
+
+- Columnar-plus-periodic, same 3,240-cell box: **2,940 eliminated, 300 crib-consistent, 0 inconclusive**. The 3 cells that still needed a full column-order enumeration were all eliminated.
+- Best trigram fill of a consistent cell: **−14.155**, word coverage **0.371**, quadgram **−19.961**. The crib-preserved trigram 99th percentile is **−15.232** (148 optimized cells beat that unoptimized null). The same cell's quadgram does not beat the quadgram 99th percentile (**−19.839**). A 24-replicate matched optimizer null sits at **−14.214**. The gap to K1 is about 3 bits per trigram. Solved flag: false.
+- Gromark: all 6 tableau models are eliminated for every primer `00000`–`99999`, every phase 0–9, and every alphabet offset 0–25, because the 24 required shifts never fit in a 10-wide arc.
+- Progressive key, per letter: **0 of 25** deltas survive in any model. Per period: **674 of 750** cells eliminated in each model; the other 76 are underdetermined, not plaintexts.
+- Running-key fragments and mask / Quagmire / trifid counts are in the Wave 2 logs. The best alignment of K1–K3 onto the required keystream matches at most **6 of 24** crib key-letters. Bifid is impossible (26 ciphertext letters, both I and J). Both tested trifid squares clash at all 96 periods from 2 to 97.
 
 ## Hashes
 

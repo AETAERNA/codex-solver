@@ -1,0 +1,126 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "No primer survived the cribs.",
+  "experiment_id": "k4-wave2-gromark",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "K4 is not a Gromark cipher: no 5-digit primer, phase, or alphabet offset meets all 24 cribs.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "A model is eliminated when its hit list is empty. standard:vigenere: eliminated (26 offsets fail the 10-wide window). standard:beaufort: eliminated (26 offsets fail the 10-wide window). standard:varbeaufort: eliminated (26 offsets fail the 10-wide window). kryptos:vigenere: eliminated (26 offsets fail the 10-wide window). kryptos:beaufort: eliminated (26 offsets fail the 10-wide window). kryptos:varbeaufort: eliminated (26 offsets fail the 10-wide window). Solved flag: False.",
+  "key_source": "ACA Gromark primer 00000-99999; d[i]=(d[i-5]+d[i-4]) mod 10; shift=(digit+offset) mod 26",
+  "methods": [
+    "window test: a digit key only covers 10 consecutive shifts",
+    "exhaustive primer scan on every offset that passes the window",
+    "phases 0-9",
+    "standard and KRYPTOS alphabets",
+    "Vigen\u00e8re, Beaufort, variant Beaufort"
+  ],
+  "parameters": {
+    "offsets": 26,
+    "phases": 10,
+    "primers": 100000
+  },
+  "quantitative_scores": {
+    "models": {
+      "kryptos:beaufort": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      },
+      "kryptos:varbeaufort": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      },
+      "kryptos:vigenere": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      },
+      "standard:beaufort": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      },
+      "standard:varbeaufort": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      },
+      "standard:vigenere": {
+        "eliminated": true,
+        "feasible_offsets": [],
+        "hits": [],
+        "n_offsets_eliminated_by_window": 26,
+        "primers_checked_on_feasible_offsets": 0
+      }
+    },
+    "solved": false,
+    "survivor_plaintexts": 0
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T104207Z",
+  "why_and_how": "The ACA Gromark extends a 5-digit primer by appending the units digit of the sum of the digits five and four places back. The running digit is only 0 through 9. An extra alphabet offset adds the same constant to every digit, so the 24 required shifts must sit inside some arc of ten consecutive residues mod 26. If they do not, every primer fails, which is an exhaustive result rather than a sample. Offsets that do fit are checked for all 100,000 primers and phases 0 through 9."
+}

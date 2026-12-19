@@ -1,0 +1,100 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "No fully determined mask cleared the coverage filter.",
+  "experiment_id": "k4-wave2-masking",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "A rail fence, boustrophedon, spiral, or decimation mask plus a periodic cipher does not read K4.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "Status counts: {'rail:VT:eliminated': 2267, 'rail:VT:consistent': 253, 'rail:TV:eliminated': 2520, 'boustrophedon:VT:eliminated': 3071, 'boustrophedon:VT:consistent': 349, 'boustrophedon:TV:eliminated': 3330, 'boustrophedon:TV:consistent': 90, 'spiral:VT:eliminated': 3070, 'spiral:VT:consistent': 350, 'spiral:TV:eliminated': 3420, 'decimation:VT:eliminated': 15498, 'decimation:VT:consistent': 1782, 'decimation:TV:eliminated': 17156, 'decimation:TV:consistent': 124}. Fully determined texts reported: 0. Solved flag: False.",
+  "key_source": "one fixed permutation, then a periodic Vigen\u00e8re-family key",
+  "methods": [
+    "rail fence, rails 2-15",
+    "boustrophedon and clockwise spiral, widths 2-20",
+    "decimation steps coprime to 97, which is every step 1-96",
+    "periods 1-30, both orders, both alphabets, three families"
+  ],
+  "parameters": {
+    "masks": 148,
+    "periods": [
+      1,
+      30
+    ]
+  },
+  "quantitative_scores": {
+    "counts": {
+      "boustrophedon:TV:consistent": 90,
+      "boustrophedon:TV:eliminated": 3330,
+      "boustrophedon:VT:consistent": 349,
+      "boustrophedon:VT:eliminated": 3071,
+      "decimation:TV:consistent": 124,
+      "decimation:TV:eliminated": 17156,
+      "decimation:VT:consistent": 1782,
+      "decimation:VT:eliminated": 15498,
+      "rail:TV:eliminated": 2520,
+      "rail:VT:consistent": 253,
+      "rail:VT:eliminated": 2267,
+      "spiral:TV:eliminated": 3420,
+      "spiral:VT:consistent": 350,
+      "spiral:VT:eliminated": 3070
+    },
+    "fully_determined_high_coverage": [],
+    "n_fully_determined_reported": 0,
+    "solved": false
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T104208Z",
+  "why_and_how": "Scheidt has said publicly that K4 used a mask. These masks are the simple ones a 1990 hand cipher would actually use: a rail fence, a boustrophedon or spiral route, or a decimation. Each is one permutation, not a search over keys. After the permutation, a periodic cipher is tested exactly as in Wave 1. A cell whose every key residue is fixed by a crib is decrypted in full and scored. Thousands of underdetermined consistent cells are counted and not hill-climbed; climbing them would manufacture trigram scores."
+}

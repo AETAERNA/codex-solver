@@ -1,0 +1,85 @@
+{
+  "citations": [
+    {
+      "citation": "Jim Sanborn, Kryptos (copper sculpture), installed 1990 in the courtyard of CIA Headquarters, Langley, Virginia.",
+      "id": "sanborn1990"
+    },
+    {
+      "citation": "David D. Stein, \"The Puzzle at CIA Headquarters: Cracking the Courtyard Crypto,\" Studies in Intelligence 43, no. 1 (1999). Internal CIA solution of K1\u2013K3 in 1998, published 1999.",
+      "id": "stein1999"
+    },
+    {
+      "citation": "James J. Gillogly, public solution of K1\u2013K3 (1999), independent of Stein's earlier internal solution.",
+      "id": "gillogly1999"
+    },
+    {
+      "citation": "Jim Sanborn, April 2006: an S was omitted from the K2 ciphertext on the copper. The carved ending decrypts as WESTIDBYROWS; the intended ending is WESTXLAYERTWO.",
+      "id": "sanborn2006"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, November 2010: K4 positions 64\u201369 (1-based) decrypt to BERLIN. Ciphertext NYPVTT.",
+      "id": "nyt2010"
+    },
+    {
+      "citation": "John Schwartz, The New York Times, 20 November 2014: positions 70\u201374 decrypt to CLOCK. Ciphertext MZFPK. The 74th letter is K in both plaintext and ciphertext.",
+      "id": "nyt2014"
+    },
+    {
+      "citation": "John Schwartz and Jonathan Corum, The New York Times, 29 January 2020: positions 26\u201334 decrypt to NORTHEAST. Ciphertext QQPRNGKSS.",
+      "id": "nyt2020"
+    },
+    {
+      "citation": "Klaus Schmeh, Cipherbrain, 24 August 2020: Sanborn confirms positions 22\u201325 decrypt to EAST (ciphertext FLRV), completing EASTNORTHEAST at positions 22\u201334.",
+      "id": "schmeh2020"
+    },
+    {
+      "citation": "Scientific American, 16 October 2025, \"A Solution to the CIA's Kryptos Code Is Found after 35 Years.\" On 3 September 2025 Jarett Kobek and Richard Byrne found the K4 plaintext in Sanborn's papers at the Smithsonian Archives of American Art. Sanborn confirmed the text. They have not published it, and the encryption method was not in those scraps.",
+      "id": "sciam2025"
+    },
+    {
+      "citation": "WIRED, 24 October 2025, \"Inside the Messy, Accidental Kryptos Reveal.\"",
+      "id": "wired2025"
+    },
+    {
+      "citation": "Artnet News, 24 November 2025: RR Auction sold Sanborn's private Kryptos archive for $962,500. The Smithsonian files were sealed for 50 years, until 2075.",
+      "id": "artnet2025"
+    },
+    {
+      "citation": "Elonka Dunin, quoted in Scientific American (16 October 2025): possessing the plaintext words is not the same as possessing the method.",
+      "id": "dunin2025"
+    }
+  ],
+  "decoded_preview": "No plaintext. This log only classifies crib consistency.",
+  "experiment_id": "k4-wave2-composite-frontier",
+  "human_review_status": "pending_human_review",
+  "hypothesis": "A higher-budget backtracker plus full enumeration of widths 9 and 10 decides the 39 Wave 1 inconclusive composite cells.",
+  "input_hashes": {
+    "data/english_model.json": "ae55603dd4720bc6f28c57a2ccf35e7a1a8fcc938aefbe74c1fbea87d241a5c4",
+    "data/kryptos.json": "50a3f7dbea567400c00d6fb4d725bb2af3f40a00280856c067b05f38fe75c44f",
+    "data/manifest.json": "2339d1c29d458cf9e436c3e6e8fd829861a1b8fe6d5fc5f860e1ba97d52069e2"
+  },
+  "interpretation": "Of 3240 cells, 2940 are eliminated, 300 are crib-consistent, and 0 remain unfinished. 3 cells needed enumeration; 3 of those were eliminated and 0 became consistent.",
+  "key_source": "columnar column order plus a periodic key",
+  "methods": [
+    "constraint backtracking with crib-heavy column order and identical-column grouping",
+    "exhaustive column-order enumeration when the budget does not finish",
+    "widths 2-10, periods 1-30, both orders, both alphabets, three families"
+  ],
+  "parameters": {
+    "cells": 3240,
+    "node_budget": 120000,
+    "wave1_inconclusive": 39
+  },
+  "quantitative_scores": {
+    "consistent": 300,
+    "eliminated": 2940,
+    "enumeration_consistent": 0,
+    "enumeration_eliminated": 3,
+    "enumeration_still_inconclusive": 0,
+    "inconclusive": 0,
+    "sent_to_enumeration": 3
+  },
+  "target_cipher": "K4",
+  "timestamp_utc": "20261219T104203Z",
+  "why_and_how": "Wave 1 stopped 39 cells at 40,000 nodes, almost all of them widths 9 and 10. Those widths have 362,880 and 3,628,800 column orders. The backtracker now tries crib-heavy columns first and treats columns with the same crib pattern as one branch. Anything still unfinished is decided by walking every column order, with no budget. Eliminated means every order contradicted a crib. Consistent means at least one order did not. Consistent is not a reading of K4."
+}
