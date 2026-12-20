@@ -16,3 +16,4 @@ that K4 has been solved.
 | `20261219T102855Z` | `k4-statistical-profile` | `K4` | `pending_human_review` | `20261219T102855Z_k4-statistical-profile.json` | `20261219T102855Z_k4-statistical-profile.md` |
 | `20261219T102911Z` | `k4-transposition-and-composite` | `K4` | `pending_human_review` | `20261219T102911Z_k4-transposition-and-composite.json` | `20261219T102911Z_k4-transposition-and-composite.md` |
 | `20261219T102915Z` | `k4-null-controls` | `K4` | `pending_human_review` | `20261219T102915Z_k4-null-controls.json` | `20261219T102915Z_k4-null-controls.md` |
+| `20261220T174602Z` | `siena-r4796-latent-split-cryptanalysis` | `Siena-DECODE-R4796` | `pending_human_review` | `20261220T174602Z_siena-r4796-latent-split-cryptanalysis.json` | `20261220T174602Z_siena-r4796-latent-split-cryptanalysis.md` |

@@ -60,3 +60,16 @@ Exact keys and previews are in `logs/`. Under the Austen trigram model, K1 score
 ## Hashes
 
 `python -c "from src.data_loader import verify_manifest; verify_manifest()"` checks `data/manifest.json`. Details and source URLs are in [`data/README.md`](data/README.md).
+
+## Siena DECODE R4796 (1450s Italian Diplomatic Cipher)
+
+An auditable cryptanalysis of **Archivio di Stato di Siena, Concistoro 2308, fasc. 2, no. 7 (`DECODE R4796`)** is included in `src/siena_r4796.py`, `src/siena_hom_solver.c`, `data/siena_r4796/`, and [`docs/SIENA_R4796_ANALYSIS.md`](docs/SIENA_R4796_ANALYSIS.md).
+
+- **Status:** **UNSOLVED on `no07.tok`** (no grammatical 15th-century Italian emerges).
+- **Structural find:** Merging four over-split compound glyphs (`c oo` 14/18×, `o sl`/`a sl` 7/7×, `o o` 3×) reduces 363 → **339 tokens** (matching George Lasry's ~330 estimate) and raises standard homophonic signal to **`+5.07σ`** above matched shuffled-ciphertext controls (`p = 0.0010` vs. 1,000 shuffled-key nulls).
+- **Latent 2-way sign-splitting (`src/siena_hom_solver.c`):** Exact 5-gram Viterbi sign-splitting rescues our 17.1%-conflated Italian positive control from 82.5% to **97.99% (341/348, `bpc 2.6468`)** and 22.3%-conflated control from 64.7% to **86.78% (`bpc 2.8711`)**, yet R4796 still stalls at **`bpc 3.30–3.32`** (`+3.31σ–+3.94σ` over 10 matched shuffled-ciphertext controls) with unstable split assignments — proving that solving R4796 cleanly requires re-transcribing the login-gated manuscript scan `IMG_R4796_I27935_P1.jpg`.
+
+```bash
+python -m src.siena_r4796
+python -m src.siena_r4796 --audit
+```
